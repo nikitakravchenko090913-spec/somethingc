@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <style>
+                    body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .topnav {
+                overflow: hidden;
+                background-color: #333;
+            }
+            .topnav a {
+                float: left;
+                color: #1affa3;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+                font-size: 17px;
+            }
+            .topnav a:hover {
+                background-color: #ddd;
+                color: black;
+            }
+            .topnav a.active {
+                background-color: #ffe066;
+                color: black;
+            }
+         .footer {
+                position: fixed;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                background-color: black;
+                color: white;
+                text-align: center;
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: Georgia, serif;
+                background-color: #e8dfca;
+                color: #30291f;
+            }
+            header {
+                background: #29251f;
+                color: #e8dfca;
+                text-align: center;
+                padding: 45px 20px;
+            }
+            header h1 {
+                font-size: 45px;
+                letter-spacing: 8px;
+                margin-bottom: 12px;
+            }
+
+            header p {
+                letter-spacing: 3px;
+                font-size: 13px;
+            }
+            .intro {
+                text-align: center;
+                padding: 45px 20px;
+            }
+            .intro h2  {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+            .intro p {
+                font-size: 17px;
+                color: #655746;
+            }
+            .gallery-section {
+                max-width: 1200px;
+                margin: auto;
+                padding: 20px;
+            }
+            .filters {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    padding: 10px 22px;
+    margin: 5px;
+    border: 1px solid #62513c;
+    background: transparent;
+    color: #30291f;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    transition: 0.3s;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #30291f;
+    color: #fff;
+}
+
+/* Search */
+
+#search {
+    display: block;
+    width: 60%;
+    margin: 0 auto 35px;
+    padding: 13px;
+    border: 1px solid #99866b;
+    background: #f4eddf;
+    font-size: 15px;
+}
+
+/* Gallery grid */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 6px solid #f5eddd;
+    box-shadow: 0 4px 12px #0003;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    filter: sepia(25%);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 15px 15px;
+    color: white;
+    background: linear-gradient(transparent, #000d);
+}
+
+.overlay h3 {
+    margin-bottom: 6px;
+}
+
+.overlay p {
+    font-size: 13px;
+}
+
+/* No results */
+
+#noResults {
+    display: none;
+    text-align: center;
+    margin: 30px;
+}
+
+/* Lightbox */
+
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: #000e;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#lightbox img {
+    max-width: 75%;
+    max-height: 70vh;
+    border: 5px solid white;
+    object-fit: contain;
+}
+
+#caption {
+    color: white;
+    margin-top: 15px;
+}
+
+#close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#prev, #next {
+    position: absolute;
+    top: 50%;
+    padding: 15px;
+    background: #e8dfca;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+#prev {
+    left: 30px;
+}
+
+#next {
+    right: 30px;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 60px;
+    padding: 30px;
+    background: #29251f;
+    color: #e8dfca;
+    text-align: center;
+    line-height: 2;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    #search {
+        width: 90%;
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="topnav">
+            <a href="home.html">Home</a>
+            <a href="about_us.html">About Us</a>
+            <a class="active" href="gallery.html">Gallery</a>
+            <a href="explore.html">Explore</a>
+            
+        </div>
+    <header>
+        <h1>World War 1</h1>
+        <p>A visual journey through history 1914 - 1918</p>
+    </header>
+    <section class="intro">
+        <h2>Historical Gallery</h2>
+        <p>
+            Exlore the moments, the people and events that shaped the First World war.
+        </p>
+    </section>
+    <section class="gallery-section">
+        <div class="filters">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="battle">Battles</button>
+            <button data-filter="soldiers">Soldiers</button>
+            <button data-filter="weapons">Weapons</button>
+            <button data-filter="events">Events</button>
+        </div>
+        <input type="text" id="search" placeholder="Search historical images...">
+        <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="battle">
+                <img src="HTML/Lesson39/battlefield of ww1.jpg"
+                alt="Historical battlefield">
+                <div class="overlay">
+                    <h3>The Battlefield</h3>
+                    <p>The harsh realities of war.</p>
+                </div>
+            </div>
+
+             <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="soldiers">
+                <img src="HTML/Lesson39/soldiers of ww1.jpg"
+                alt="Soldiers">
+                <div class="overlay">
+                    <h3>Soldiers at war</h3>
+                    <p>Bravey and sacrifise</p>
+                </div>
+            </div>
+
+             <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="weapons">
+                <img src="HTML/Lesson39/weapons of ww1.jpg"
+                alt="Historical weaponary">
+                <div class="overlay">
+                    <h3>Weapons of war</h3>
+                    <p>Military technology</p>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="events">
+                <img src="C:\Users\nikit\OneDrive\Desktop\Web development\HTML\Lesson39\historical ww1.jpg">
+                alt="Historical monument">
+                <div class="overlay">
+                    <h3>Remembering History</h3>
+                    <p>Memories of Great war</p>
+                </div>
+            </div>
+
+             <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="battle">
+                <img src="C:\Users\nikit\OneDrive\Desktop\Web development\HTML\Lesson39\weapon equipment ww1.jpg">
+                alt="War equipment">
+                <div class="overlay">
+                    <h3>War Equipment</h3>
+                    <p>Tools used during the conflict</p>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="soldiers">
+                <img src="C:\Users\nikit\OneDrive\Desktop\Web development\HTML\Lesson39\face of ww1.jpg">
+                alt="Historical portrait">
+                <div class="overlay">
+                    <h3>Faces of history</h3>
+                    <p>Remeember those who served.</p>
+                </div>
+            </div>
+
+            
+        </div>
+        <p id="noResults">No images found.</p>
+    </section>
+    <div id="lightbox">
+        <span id="close">&times;</span>
+        <button id="prev">&#10094</button>
+        <img id="ligthbox-img" src="" alt="">
+        <button id="next">&#10095;</button>
+        <h3 id="caption"></h3>
+    </div>
+    <footer>
+        <p>World war 1 1914 - 1918</p>
+        <p>Preserving History for Future Generations</p>
+    </footer>
+
+     
+    <div class="footer">
+        <p>@copy all rights and reserved by Nikita</p>
+    </div>
+</body>
+</html>
